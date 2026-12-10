@@ -13,6 +13,7 @@ pandas
 pyarrow
 fsspec
 scipy
+scikit-learn
 matplotlib
 pillow
 lpips
