@@ -16,20 +16,6 @@ change the norm and the direction of these tokens separately to find which of th
 work. Further experiments move the register state to other depths and identify the units that write and
 erase it.
 
-## Newest experiments: T13 and T28
-
-Two experiments were added after the first release. Each has a FLUX.1-dev notebook and a PixArt-Sigma
-notebook, and both are documented in `register_interventions/README.md`. The labels T13 and T28 also name
-their output folders (`t13_v1` and `t28_v1`) and their result folders in `results/`.
-
-| | T13: coordinate versus direction | T28: register writers and erasers |
-|---|---|---|
-| Question | Which part of the register token does the attention sink read? How does the pre-attention normalization change the effect of removing the dominant channel? | Which MLP neurons and attention heads write and erase the register state? How are the register tokens selected? |
-| Notebooks | `register_interventions/coordinate_vs_direction_flux.ipynb`<br>`register_interventions/coordinate_vs_direction_pixart_sigma.ipynb` | `register_interventions/register_write_select_erase_flux.ipynb`<br>`register_interventions/register_write_select_erase_pixart_sigma.ipynb` |
-| Result tables | `results/t13/` | `results/t28/` |
-| Figures without a GPU | `scripts/t13_t28_figures/` | `scripts/t13_t28_figures/` |
-| Where the paper uses it | The follow-up test with frozen normalization in the appendix on the sensitivity of attention to register components | The section on the lifecycle of the sparse state and the appendix on the units that write and erase the register state |
-
 ## Repository layout
 
 The repository has three parts that run independently. Each has its own dependencies.
@@ -37,8 +23,8 @@ The repository has three parts that run independently. Each has its own dependen
 | Path | Contents | Own README |
 |---|---|---|
 | `ditsinks/` | The Python package that the notebooks in `notebooks/` share (see below). | no |
-| `notebooks/` | One Colab notebook per experiment of the main study, plus two rebuttal notebooks. | no |
-| `register_interventions/` | Ten standalone Colab notebooks for five register experiments, including T13 and T28. They do not import `ditsinks`. | yes |
+| `notebooks/` | Colab notebooks of the main study, one per experiment. | no |
+| `register_interventions/` | Ten standalone Colab notebooks for five register experiments. They do not import `ditsinks`. | yes |
 | `channel_studies/` | A separate part with its own install and tests. It holds further studies of the channels and the text stream, and it reproduces a channel-mask localization baseline. | yes |
 | `scripts/` | Figures and analyses that run from saved results without a GPU, plus one standalone capture script. | no |
 | `results/` | The result tables that the scripts read. Each folder has a `PROVENANCE.md`. | no |
@@ -56,6 +42,29 @@ The repository has three parts that run independently. Each has its own dependen
 FLUX.1-dev is a gated model, so its notebooks need a Hugging Face read token. The notebooks in
 `register_interventions/` read it from the Colab secret `HF_TOKEN`. The notebooks in `notebooks/` that
 start with a repository setup cell read it from the Colab secret `hf-token`.
+
+## Install and tests
+
+```bash
+pip install -r requirements.txt
+pytest
+```
+
+`pytest` from the repository root runs only `tests/`, as set in `pytest.ini`. The suite needs no GPU and
+no downloaded weights. It runs against synthetic data and takes a few minutes on a CPU. The channel
+studies have their own install and test commands, which run from `channel_studies/`.
+
+Running a notebook needs a GPU. A Colab A100 handles every notebook in this repository. An L4 or T4 is
+enough for FLUX.1-schnell or PixArt-Sigma at 512 px. It is also enough for the `tiny-flux1` synthetic
+checkpoint used in dry runs. The first cells of each notebook install the package versions it needs,
+which can differ from `requirements.txt`. The diffusers version matters most.
+
+| Notebook | diffusers |
+|---|---|
+| `causal_mechanism`<br>`direction_vs_magnitude`<br>`register_retiming`<br>`paper_figures`<br>`register_measurements`<br>`register_lifecycle_across_steps` | `>=0.36` |
+| `highnorm_sinks_massive_channels` | `==0.40.0` |
+| `highnorm_tokens_vs_attention_sinks_flux`<br>`sparse_structures_repro` | `==0.35.1` |
+| `coordinate_vs_direction` and `register_write_select_erase` in `register_interventions/` | `>=0.39` (the paper's runs used 0.42.1) |
 
 ## The `ditsinks` package
 
@@ -81,29 +90,6 @@ The package is organized around stages that most notebooks share.
   prompt-clustered confidence intervals.
 - **Figures.** These draw the plots from those tables.
 
-## Install and tests
-
-```bash
-pip install -r requirements.txt
-pytest
-```
-
-`pytest` from the repository root runs only `tests/`, as set in `pytest.ini`. The suite needs no GPU and
-no downloaded weights. It runs against synthetic data and takes a few minutes on a CPU. The channel
-studies have their own install and test commands, which run from `channel_studies/`.
-
-Running a notebook needs a GPU. A Colab A100 handles every notebook in this repository. An L4 or T4 is
-enough for FLUX.1-schnell or PixArt-Sigma at 512 px. It is also enough for the `tiny-flux1` synthetic
-checkpoint used in dry runs. The first cells of each notebook install the package versions it needs,
-which can differ from `requirements.txt`. The diffusers version matters most.
-
-| Notebook | diffusers |
-|---|---|
-| `causal_mechanism`<br>`direction_vs_magnitude`<br>`register_retiming`<br>`paper_figures`<br>`rebuttal_experiments`<br>`rebuttal_lifecycle` | `>=0.36` |
-| `highnorm_sinks_massive_channels` | `==0.40.0` |
-| `highnorm_tokens_vs_attention_sinks_flux`<br>`sparse_structures_repro` | `==0.35.1` |
-| T13 and T28 notebooks in `register_interventions/` | `>=0.39` (the paper's runs used 0.42.1) |
-
 ## Notebooks of the main study
 
 | Notebook | What it runs | Models | GPU | Writes |
@@ -114,22 +100,15 @@ which can differ from `requirements.txt`. The diffusers version matters most.
 | `causal_mechanism.ipynb` | Six causal experiments on the register mechanism. Natural registers are removed and the dominant channel is suppressed live. The direction is regenerated and the writer is localized. A sufficiency ladder and a test of what ends the register state complete the set. The notebook needs a frozen discovery artifact and fits one first if none is saved. | FLUX.1<br>PixArt-Sigma | yes | discovery artifacts<br>result tables and figures per experiment |
 | `direction_vs_magnitude.ipynb` | Separates norm from alignment with `v*` by construction. One arm scales the alignment at fixed norm and another scales the magnitude at fixed direction. A rescue arm restores one or the other. A true rotation in the plane of `v*` completes the design. The frozen `v*` and layer ranges come from the discovery artifact rather than from a new fit. | FLUX.1-schnell | yes | depth-response and rotation-retention CSV tables<br>figures |
 | `register_retiming.ipynb` | Moves the natural register state to other depths of the network, with matched controls. The state is written before its natural formation or after its natural end, and rewritten in place as a reference. It is also removed, or held past the point where it would normally decline. The notebook measures the effect on the generated image and on downstream computation. | FLUX.1-dev<br>FLUX.1-schnell<br>PixArt-Sigma | yes | a protocol file<br>result folders per unit |
+| `register_measurements.ipynb` | Five measurements on the register tokens, R1 to R5. R1 edits the register tokens at the input of one block and reads the attention of that same block. Its arms change the raw magnitude of the dominant channel without changing the direction, and the direction without changing that magnitude. R2 reads the three structures at eight denoising steps and at every block. R3 scales the norm of the register once at fixed direction and follows its angle to `v*` through the next blocks. R4 draws a heatmap of tokens against channels at three blocks. R5 removes one structure at a time over four blocks and measures all three on the same register tokens. | FLUX.1-dev<br>PixArt-Sigma at 1024 px | yes | result tables<br>the saved heatmap data<br>one figure per measurement and model |
+| `register_lifecycle_across_steps.ipynb` | One unmodified generation per prompt and seed (50 per model), read at every block at nine denoising steps. It measures the query-key geometry of the register keys and the lifecycle of the register state over depth, both with their sample counts. | FLUX.1-dev<br>PixArt-Sigma at 1024 px | yes | a table per step<br>a table per block<br>two figures per model |
 | `paper_figures.ipynb` | Part A redraws the retiming grid from the saved outputs of a register-retiming run. Part B builds a teaser figure for one generation: the image and its token maps, with an arrow per token against `v*`. | Part A reads the outputs of the other notebooks.<br>Part B needs FLUX.1-dev or PixArt-Sigma. | Part A: no<br>Part B: yes, once per model | figures and LaTeX caption macros |
 
 Each notebook is self-contained. It names the run outputs it needs, such as a protocol file or a
 discovery artifact, rather than assuming that another notebook ran in the same session.
 
-## Rebuttal notebooks
-
-Two more notebooks in `notebooks/` hold the measurements for the author response. Both use the
-`ditsinks` package and run on the held-out prompts of set H. Nothing in them keeps an image.
-
-| Notebook | What it runs | Models | GPU | Writes |
-|---|---|---|---|---|
-| `rebuttal_experiments.ipynb` | Five measurements, R1 to R5. R1 edits the register tokens at the input of one block and reads the attention of that same block. Its arms change the raw magnitude of the dominant channel without changing the direction, and the direction without changing that magnitude. R2 reads the three structures at eight denoising steps and at every block. R3 scales the norm of the register once at fixed direction and follows its angle to `v*` through the next blocks. R4 draws a heatmap of tokens against channels at three blocks. R5 removes one structure at a time over four blocks and measures all three on the same register tokens. | FLUX.1-dev<br>PixArt-Sigma at 1024 px | yes | result tables<br>the saved heatmap data<br>one figure per measurement and model |
-| `rebuttal_lifecycle.ipynb` | One unmodified generation per prompt and seed (50 per model), read at every block at nine denoising steps. It measures again the query-key geometry of the register keys and the lifecycle of the register state over depth, both with their sample counts. | FLUX.1-dev<br>PixArt-Sigma at 1024 px | yes | a table per step<br>a table per block<br>two figures per model |
-
-Both notebooks follow the conventions of `register_retiming.ipynb`.
+`register_measurements.ipynb` and `register_lifecycle_across_steps.ipynb` run on the held-out prompts of
+set H and follow the conventions of `register_retiming.ipynb`.
 
 - They read the frozen discovery artifact of their model from the Drive folder. It holds `v*` and the
   dominant channel. `register_retiming.ipynb` fits and saves one when its `RUN_DISCOVERY` flag is set.
@@ -137,23 +116,25 @@ Both notebooks follow the conventions of `register_retiming.ipynb`.
   Otherwise they draw set H with the same seeded rule and use the default layers of the model.
 - Every GPU loop is off by default. Each one is switched on by its `RUN_...` flag in the settings cell,
   and every loop resumes after a disconnect.
-- Outputs go to `rebuttal/<model>/` and `rebuttal/figures/` in the Drive folder.
+- Outputs go to `register_measurements/<model>/` and `register_measurements/figures/` in the Drive
+  folder. Neither notebook keeps an image.
 
-On an A100 with FLUX.1-dev, each measurement of `rebuttal_experiments.ipynb` takes between one and three
-minutes per prompt and seed. A full run of `rebuttal_lifecycle.ipynb` takes about 75 minutes per model.
+On an A100 with FLUX.1-dev, each measurement of `register_measurements.ipynb` takes between one and three
+minutes per prompt and seed. A full run of `register_lifecycle_across_steps.ipynb` takes about 75 minutes
+per model.
 
 ## Register intervention notebooks
 
 `register_interventions/` holds five experiments, each as a FLUX.1-dev notebook and a PixArt-Sigma
 notebook. Its README gives the order of the runs and their cost.
 
-| Experiment | Notebook stem (add `_flux.ipynb` or `_pixart_sigma.ipynb`) |
-|---|---|
-| Channel recurrence | `channel_recurrence` |
-| Register dissolution | `register_dissolution` |
-| Restoration and mediation | `restoration_mediation` |
-| Coordinate versus direction (T13) | `coordinate_vs_direction` |
-| Register writers and erasers (T28) | `register_write_select_erase` |
+| Experiment | Notebook stem (add `_flux.ipynb` or `_pixart_sigma.ipynb`) | Question | Saved results |
+|---|---|---|---|
+| Channel recurrence | `channel_recurrence` | Do the same top channels recur across prompts and seeds? | not included |
+| Register dissolution | `register_dissolution` | What ends the high-norm register state at the end of its band? | not included |
+| Restoration and mediation | `restoration_mediation` | Which candidate mediator restores the attention sink after a lesion of the register token? | not included |
+| Coordinate versus direction | `coordinate_vs_direction` | Which part of the register token does the attention sink read? How does the pre-attention normalization change the effect of removing the dominant channel? | `results/t13/` |
+| Register writers and erasers | `register_write_select_erase` | Which MLP neurons and attention heads write and erase the register state? How are the register tokens selected? | `results/t28/` |
 
 ## Scripts
 
@@ -169,8 +150,9 @@ python scripts/make_fig4_direction_at_fixed_norm.py [--data results/q13] [--out 
 It reads the two tables in `results/q13/` and writes `fig_direction_at_fixed_norm.pdf` and `.png`. The
 tables are a depth sweep and a rotation run, both from `direction_vs_magnitude.ipynb` on FLUX.1-schnell.
 
-`scripts/t13_t28_figures/make_figures.py` redraws the figures of T13 and T28 from `results/t13/` and
-`results/t28/`, one model per figure, without a GPU. Its README lists the 38 figures.
+`scripts/t13_t28_figures/make_figures.py` redraws the figures of the coordinate versus direction
+experiment and of the writer and eraser experiment from `results/t13/` and `results/t28/`. It draws one
+model per figure and needs no GPU. Its README lists the 38 figures.
 
 ```bash
 python scripts/t13_t28_figures/make_figures.py [--data results] [--out figures] [--only t13|t28]
@@ -184,14 +166,21 @@ arguments set the model and the resolution as well as the prompts and the seeds.
 
 ## Result tables
 
-| Folder | Produced by | Read by |
-|---|---|---|
-| `results/q13/` | `notebooks/direction_vs_magnitude.ipynb` on FLUX.1-schnell | `scripts/make_fig4_direction_at_fixed_norm.py` |
-| `results/t13/` | the two T13 notebooks in `register_interventions/` | `scripts/t13_t28_figures/make_figures.py` |
-| `results/t28/` | the two T28 notebooks in `register_interventions/` | `scripts/t13_t28_figures/make_figures.py` |
+| Folder | Experiment | Produced by | Read by |
+|---|---|---|---|
+| `results/q13/` | Alignment with `v*` at fixed norm | `notebooks/direction_vs_magnitude.ipynb` on FLUX.1-schnell | `scripts/make_fig4_direction_at_fixed_norm.py` |
+| `results/t13/` | Coordinate versus direction | `register_interventions/coordinate_vs_direction_*.ipynb` | `scripts/t13_t28_figures/make_figures.py` |
+| `results/t28/` | Register writers and erasers | `register_interventions/register_write_select_erase_*.ipynb` | `scripts/t13_t28_figures/make_figures.py` |
 
-Each folder has a `PROVENANCE.md` that names the run output behind every table. The files for T13 and
-T28 also point to the entries that the paper quotes.
+Each folder has a `PROVENANCE.md` that names the run output behind every table. The files in
+`results/t13/` and `results/t28/` also point to the entries that the paper quotes. The names `t13` and
+`t28` are the short labels of these two experiments, and their notebooks use the same labels for their
+output folders on Drive (`t13_v1` and `t28_v1`).
+
+In the paper, the coordinate versus direction tables back the follow-up test with frozen normalization
+in the appendix on the sensitivity of attention to register components. The writer and eraser tables
+back the section on the lifecycle of the sparse state and the appendix on the units that write and erase
+the register state.
 
 ## Tests
 
@@ -206,6 +195,8 @@ checkpoint.
 | Discovery of `v*` and of the register layer ranges | `test_discovery.py` |
 | The control surface for direction against magnitude, and its geometry | `test_control_surface.py`<br>`test_geometry.py` |
 | The retiming lifecycle from end to end | `test_lifecycle.py`<br>`test_lifecycle_delivery_e2e.py`<br>`test_q16_main.py`<br>`test_q16_main_e2e.py` |
+| Key and value edits on the register tokens plus the persistence and direction analyses | `test_register_function.py` |
+| The register measurements on small models built from the real diffusers blocks | `test_register_measurements.py` |
 | Quantization and prompt selection | `test_quantization.py`<br>`test_prompt_sets.py` |
 | Every figure-drawing function | `test_causal_figures.py`<br>`test_paper_figures_module.py`<br>`test_q16_figures.py` |
 | Metrics, the fit of `v*` and the figure conventions | `test_analysis.py` |
