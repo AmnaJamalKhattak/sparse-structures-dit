@@ -1,6 +1,0 @@
-__pycache__/
-*.py[cod]
-.pytest_cache/
-outputs/
-.ipynb_checkpoints/
-outputs-colab/
