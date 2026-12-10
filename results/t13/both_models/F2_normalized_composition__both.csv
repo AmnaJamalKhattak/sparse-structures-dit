@@ -1,0 +1,9 @@
+model,row,dominant coordinate,remainder of $v^{\star}$,off-axis content,gain on what is left
+FLUX.1-dev,unmodified,0.991449,0.00807545,0.000475952,1×
+FLUX.1-dev,coordinate removed,0.0,0.94539,0.0546102,11×
+FLUX.1-dev,remainder removed,0.99952,2.91275e-17,0.000479848,1×
+FLUX.1-dev,v* projection removed,0.0000173501,0.00217003,0.997813,46×
+PixArt-Sigma,unmodified,0.94997,0.035798,0.0142322,1×
+PixArt-Sigma,coordinate removed,0.0,0.715144,0.284856,4.48×
+PixArt-Sigma,remainder removed,0.985241,1.98077e-16,0.0147591,1.02×
+PixArt-Sigma,v* projection removed,0.00783888,0.130888,0.861273,7.77×

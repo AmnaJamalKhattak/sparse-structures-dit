@@ -1,0 +1,6 @@
+term,share of the logit advantage,ci_lo,ci_hi,advantage (logit units),heads where it is the largest term
+constant,2.25401e-11,-1.85777e-10,5.5276e-10,2.32831e-10,0.0
+coordinate,0.0556222,0.0544094,0.0580235,0.552317,0.0
+remainder,0.464209,0.455462,0.472024,4.63124,0.5
+off-axis,0.478926,0.47114,0.48747,4.75027,0.5
+total,1.0,,,10.0608,

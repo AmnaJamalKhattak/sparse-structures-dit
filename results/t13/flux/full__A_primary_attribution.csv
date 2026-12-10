@@ -1,0 +1,7 @@
+term,share of the logit advantage,ci_lo,ci_hi,advantage (logit units),heads where it is the largest term
+constant,0.172773,0.166155,0.178866,1.09459,0.0
+coordinate,0.0403425,0.0386098,0.0414236,0.252024,0.0
+remainder,-0.462155,-0.480102,-0.43957,-2.91229,0.0
+off-axis,1.24442,1.22646,1.27,7.85807,1.0
+total,1.0,,,6.31676,
+key RMS of the register / ordinary,,,,0.579733,

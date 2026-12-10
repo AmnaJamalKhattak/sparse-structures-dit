@@ -1,0 +1,4 @@
+row,follows_content,stays_at_position,both,neither,generations
+"one patch, step 21",0.0104167,0.0416667,0.00208333,0.945833,60
+"one patch, step 0",0.0770833,0.227083,0.00416667,0.691667,60
+"patch and neighbours, step 0",0.408333,0.0592262,0.00208333,0.530357,60

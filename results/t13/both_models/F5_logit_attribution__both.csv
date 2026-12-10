@@ -1,0 +1,9 @@
+model,term,median_share,ci_lo,ci_hi
+FLUX.1-dev,constant,0.172773,0.166155,0.178866
+FLUX.1-dev,coordinate,0.0403425,0.0386098,0.0414236
+FLUX.1-dev,remainder,-0.462155,-0.480102,-0.43957
+FLUX.1-dev,off-axis,1.24442,1.22646,1.27
+PixArt-Sigma,constant,2.25401e-11,-1.85777e-10,5.5276e-10
+PixArt-Sigma,coordinate,0.0556222,0.0544094,0.0580235
+PixArt-Sigma,remainder,0.464209,0.455462,0.472024
+PixArt-Sigma,off-axis,0.478926,0.47114,0.48747

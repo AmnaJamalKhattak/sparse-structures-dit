@@ -1,0 +1,14 @@
+arm,label,median |replay - forward| (log10),max
+sham,sham (exact rewrite),2.77947e-8,0.0000396235
+R1,coordinate removed,0.0,6.2866e-7
+R2,"v* removed, norm restored",0.000560538,0.00224258
+R3,remainder removed,2.62674e-8,0.0000056764
+R4,v* removed,0.000560551,0.00311619
+R5,off-axis content removed,0.0,0.0000541954
+R6,coordinate set to ordinary value,0.0,3.21031e-7
+R7,spike moved to control channel,0.0,0.0000203983
+R8,remainder rotated,0.0,0.0000249792
+K0,key rewritten (sham),0.0,0.0000382534
+K1,key only: coordinate removed,0.0,0.00000218289
+K2,key only: remainder removed,0.0,0.0000566147
+K3,key only: v* removed,0.00057881,0.00338832

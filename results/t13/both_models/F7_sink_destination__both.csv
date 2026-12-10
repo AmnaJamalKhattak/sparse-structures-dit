@@ -1,0 +1,9 @@
+model,row,edited register,other carrier,ordinary image token,text token
+FLUX.1-dev,unmodified,0.0670833,0.405417,0.0329167,0.494583
+FLUX.1-dev,coordinate removed,0.00333333,0.457083,0.0345833,0.505
+FLUX.1-dev,remainder removed,0.000833333,0.460833,0.0325,0.505833
+FLUX.1-dev,v* projection removed,0.00375,0.464167,0.0325,0.499583
+PixArt-Sigma,unmodified,0.939375,0.0,0.060625
+PixArt-Sigma,coordinate removed,0.343125,0.0,0.656875
+PixArt-Sigma,remainder removed,0.16125,0.0,0.83875
+PixArt-Sigma,v* projection removed,0.758125,0.0,0.241875

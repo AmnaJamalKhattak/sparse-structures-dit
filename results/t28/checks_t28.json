@@ -1,0 +1,5 @@
+{"note": "Predicted against measured direct effect of the neuron arms, 60 held-out generations per arm. Computed from figures/<model>_F12_check.csv on Drive (SHA-256 prefix of the six-digit copy given per model).",
+ "FLUX.1-dev": {"sha": "ced7b34cd2ad23c6", "W_top90": {"n": 60, "mean_predicted": -11.5375, "mean_measured": -11.5376, "r": 0.999999, "max_relative_difference": 0.0002027},
+                "E_top90": {"n": 60, "mean_predicted": 9.7298, "mean_measured": 9.7284, "r": 0.999631, "max_relative_difference": 0.004408}},
+ "PixArt-Sigma": {"sha": "2eb64dba40b0b661", "W_top90": {"n": 60, "mean_predicted": -4.9087, "mean_measured": -4.9092, "r": 0.999902, "max_relative_difference": 0.002296},
+                  "E_top90": {"n": 60, "mean_predicted": 0.0599, "mean_measured": 0.0551, "r": 0.433138, "max_absolute_difference": 0.02546}}}

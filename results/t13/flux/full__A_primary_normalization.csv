@@ -1,0 +1,8 @@
+removed,"token recomputed, key recomputed: dlog10","token recomputed, key recomputed: verdict","token frozen, key recomputed: dlog10","token frozen, key recomputed: verdict","token recomputed, key frozen: dlog10","token recomputed, key frozen: verdict","token frozen, key frozen: dlog10","token frozen, key frozen: verdict"
+C,-0.00410954,unchanged,-0.0177369,unchanged,1.80339,inflated,-0.250718,reduced
+R,-0.764174,reduced,-0.765458,reduced,-1.11305,reduced,-1.11502,reduced
+P,-0.0207058,unchanged,-0.0211726,unchanged,-0.0170507,unchanged,-0.0167019,unchanged
+CR,-0.981954,reduced,-0.933856,reduced,0.560405,inflated,-1.32448,reduced
+CP,0.00702944,unchanged,-0.0407075,unchanged,1.8044,inflated,-0.273284,reduced
+RP,-0.805975,reduced,-0.806298,reduced,-1.14728,reduced,-1.1485,reduced
+CRP,-0.986706,reduced,-0.986931,reduced,-1.35561,reduced,-1.35524,reduced

@@ -1,0 +1,18 @@
+depth,auc_readiness,auc_alpha,auc_norm
+input embedding,0.382784,0.524176,0.581685
+output of block 0,0.994628,0.163248,0.0424908
+output of block 1,0.993651,0.156654,0.0626374
+output of block 2,0.99243,0.794383,0.967766
+output of block 3,0.990842,0.536386,0.793895
+output of block 4,0.996703,0.797558,0.857265
+output of block 5,1.0,0.327106,0.245543
+output of block 6,1.0,0.988767,0.990965
+output of block 7,1.0,1.0,1.0
+output of block 8,1.0,1.0,1.0
+output of block 9,1.0,1.0,1.0
+output of block 10,1.0,1.0,1.0
+output of block 11,1.0,1.0,1.0
+output of block 12,1.0,1.0,1.0
+output of block 13,1.0,1.0,1.0
+output of block 14,1.0,1.0,1.0
+output of block 15,1.0,1.0,1.0

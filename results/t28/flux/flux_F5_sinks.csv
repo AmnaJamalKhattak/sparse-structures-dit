@@ -1,0 +1,9 @@
+probe_block,row,arm,heads_whose_sink_is_an_original_register,heads_whose_sink_is_another_high_norm_token,heads_whose_sink_is_an_ordinary_token,heads_without_a_sink,register_share_x_uniform,attention_to_original_registers,attention_to_other_high_norm_tokens,attention_to_ordinary_image_tokens,attention_to_text_tokens
+27,unmodified,none,0.959028,0.0,0.0173611,0.0236111,71.3552,0.273609,0.000243192,0.586088,0.14006
+27,writer units silenced at registers,W_top90,0.952778,0.00138889,0.0298611,0.0159722,50.106,0.0925974,0.000453153,0.63847,0.268479
+27,"writer neurons silenced, all tokens",W_top90_all,0.96875,0.0,0.0173611,0.0138889,53.0875,0.0981278,0.0,0.622893,0.278979
+27,eraser units silenced at registers,E_units90,0.959028,0.0,0.0173611,0.0236111,71.3552,0.273609,0.000243192,0.586088,0.14006
+44,unmodified,none,0.225,0.0,0.217361,0.557639,8.23135,0.0107872,0.0,0.740011,0.249202
+44,writer units silenced at registers,W_top90,0.0277778,0.0,0.3375,0.634722,0.97898,0.00485811,0.0,0.738955,0.256186
+44,"writer neurons silenced, all tokens",W_top90_all,0.0430556,0.0,0.321528,0.635417,1.01582,0.00495757,0.0,0.7388,0.256242
+44,eraser units silenced at registers,E_units90,0.753472,0.0,0.0569444,0.189583,35.521,0.0703007,0.0,0.719494,0.210205
